@@ -5,7 +5,12 @@ import pandas as pd
 import matplotlib.colors as mcolors
 from matplotlib.colors import ListedColormap
 import matplotlib.patches as mpatches
-def draw(column,thresholds = [0,100, 200, 300,400],colors = [(0.8, 1, 0.8, 1), (0.6, 1, 0.6, 1), (0.4, 1, 0.4, 1), (0, 1, 0, 1)],file="1.xlsx" ): 
+def draw(column,thresholds = [0,100, 200, 300,400],colors = [(0.8, 1, 0.8, 1), (0.6, 1, 0.6, 1), (0.4, 1, 0.4, 1), (0, 1, 0, 1)],file="1.xlsx",ouput=None,labels=None,title=None): 
+    if title is None:
+        title =column
+    if ouput is None:
+        ouput = column
+    
     # 获取GeoJSON数据
     url = 'https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=610000_full'
     response = requests.get(url)
@@ -33,21 +38,25 @@ def draw(column,thresholds = [0,100, 200, 300,400],colors = [(0.8, 1, 0.8, 1), (
     # 创建图形和轴对象
     fig, ax = plt.subplots(1, 1, figsize=(10, 10))
     legend_handles = []
+    
     for t in range(len(thresholds) - 1):
-        label = "{:.0f}-{:.0f}".format(thresholds[t], thresholds[t+1])  # 根据需要格式化阈值
+        if labels is None:
+            label = "{:.0f}-{:.0f}".format(thresholds[t], thresholds[t+1])  # 根据需要格式化阈值
+        else:
+            label = labels[t]
         legend_handles.append(mpatches.Patch(color=colors[t], label=label))
 
     # 绘制地图
     gdf_sorted.plot(ax=ax, column="class", cmap=cmap, legend=False, categorical=True)
     # 绘制图层
-    ax.legend(handles=legend_handles, bbox_to_anchor=(1, 1), loc='upper left', title=column)
+    ax.legend(handles=legend_handles, bbox_to_anchor=(1, 1), loc='upper left', title=title)
 
     # 设置图例标题
     ax.axis('off')  # 这行代码会关闭图像的轴
 
     for idx, row in gdf_sorted.iterrows():
         ax.text(
-                s=row['name'] + " " + str(int(row[column])),  # 这里将城市名称和碳储量类别作为文本
+                s=row['name'] ,  # 这里将城市名称和碳储量类别作为文本
                 x=row.geometry.centroid.x, 
                 y=row.geometry.centroid.y,
                 horizontalalignment='center',
@@ -58,6 +67,6 @@ def draw(column,thresholds = [0,100, 200, 300,400],colors = [(0.8, 1, 0.8, 1), (
     fig.subplots_adjust(left=0, bottom=0, right=1, top=1)
     # 显示图形
     plt.tight_layout()
-    plt.savefig(column,bbox_inches='tight', pad_inches=0)
+    plt.savefig(ouput,bbox_inches='tight', pad_inches=0)
     plt.show()
     

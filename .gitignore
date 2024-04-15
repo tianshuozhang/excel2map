@@ -1,3 +1,4 @@
 .conda/
 *.xlsx
 *.png
+__pycache__/
