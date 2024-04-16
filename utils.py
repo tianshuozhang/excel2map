@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import requests
 import geopandas as gpd
 import matplotlib.pyplot as plt
@@ -5,14 +6,16 @@ import pandas as pd
 import matplotlib.colors as mcolors
 from matplotlib.colors import ListedColormap
 import matplotlib.patches as mpatches
-def draw(column,thresholds = [0,100, 200, 300,400],colors = [(0.8, 1, 0.8, 1), (0.6, 1, 0.6, 1), (0.4, 1, 0.4, 1), (0, 1, 0, 1)],file="1.xlsx",ouput=None,labels=None,title=None): 
+def draw(column,thresholds = [0,100, 200, 300,400],colors = [(0.8, 1, 0.8, 1), (0.6, 1, 0.6, 1), (0.4, 1, 0.4, 1), (0, 1, 0, 1)],
+         file="1.xlsx",ouput=None,labels=None,title=None,
+         url = 'https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=610000_full'): 
     if title is None:
         title =column
     if ouput is None:
         ouput = column
     
     # 获取GeoJSON数据
-    url = 'https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=610000_full'
+    
     response = requests.get(url)
     data = response.json()
     plt.rcParams['font.sans-serif'] = ['SimHei']  # 设置字体为黑体，该字体支持中文
