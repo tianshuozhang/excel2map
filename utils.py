@@ -6,11 +6,13 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import List, Tuple, Optional, Union
+from typing import List, Tuple, Optional
 
 import requests
 import geopandas as gpd
+import matplotlib
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 import pandas as pd
 import numpy as np
 from matplotlib.colors import ListedColormap
@@ -52,39 +54,55 @@ def auto_thresholds(data: pd.Series, bins: int = 4, method: str = "quantile") ->
         bins: 分级数量
         method: 分级方法 - "quantile" (分位数), "equal" (等距), "natural" (自然断裂)
     """
+    data = data.dropna()
+    if data.empty:
+        raise ValueError("数据列为空或全部为缺失值，无法生成分级")
+
     if method == "quantile":
         quantiles = np.linspace(0, 100, bins + 1)
-        thresholds = [data.quantile(q / 100) for q in quantiles]
+        thresholds = [float(data.quantile(q / 100)) for q in quantiles]
     elif method == "equal":
-        min_val, max_val = data.min(), data.max()
+        min_val, max_val = float(data.min()), float(data.max())
         thresholds = np.linspace(min_val, max_val, bins + 1).tolist()
     elif method == "natural":
-        # 简化的自然断裂：使用 k-means 聚类思想
-        from scipy.stats import gaussian_kde
-        try:
-            kde = gaussian_kde(data.dropna())
-            x = np.linspace(data.min(), data.max(), 1000)
-            density = kde(x)
-            # 找密度峰值之间的谷值
-            peaks = []
-            for i in range(1, len(density) - 1):
-                if density[i] < density[i-1] and density[i] < density[i+1]:
-                    peaks.append(i)
-            if len(peaks) >= bins - 1:
-                thresholds = [data.min()] + [x[p] for p in peaks[:bins-1]] + [data.max()]
-            else:
-                thresholds = np.linspace(data.min(), data.max(), bins + 1).tolist()
-        except:
-            thresholds = np.linspace(data.min(), data.max(), bins + 1).tolist()
+        # 一维 k-means（Jenks 自然断裂的近似），无需额外依赖
+        thresholds = _jenks_breaks(data.to_numpy(), bins)
     else:
-        raise ValueError(f"不支持的分级方法: {method}")
+        raise ValueError(f"不支持的分级方法: {method}，可选: quantile, equal, natural")
 
-    # 确保阈值单调递增
+    # 去重并保证单调递增；分位数可能因大量重复值而不足级数
     thresholds = sorted(set(thresholds))
-    if len(thresholds) < bins + 1:
-        thresholds = np.linspace(data.min(), data.max(), bins + 1).tolist()
-
+    if len(thresholds) < 2:
+        raise ValueError("数据取值范围过小，无法分级，请改用 thresholds 自定义阈值")
     return thresholds
+
+
+def _jenks_breaks(values: np.ndarray, bins: int, max_iter: int = 100) -> List[float]:
+    """一维 k-means 聚类求自然断裂点"""
+    values = np.sort(values.astype(float))
+    if len(values) <= bins:
+        return values.tolist()
+
+    # 使用分位数初始化簇中心
+    centers = np.linspace(values.min(), values.max(), bins)
+    for _ in range(max_iter):
+        # 按最近的簇中心划分，并取相邻簇的均值作为边界
+        labels = np.argmin(np.abs(values[:, None] - centers[None, :]), axis=1)
+        new_centers = np.array([
+            values[labels == i].mean() if np.any(labels == i) else centers[i]
+            for i in range(bins)
+        ])
+        if np.allclose(new_centers, centers):
+            break
+        centers = new_centers
+
+    breaks = [float(values.min())]
+    for i in range(bins - 1):
+        left, right = centers[i], centers[i + 1]
+        between = values[(values > left) & (values < right)]
+        breaks.append(float(between.mean()) if between.size else float((left + right) / 2))
+    breaks.append(float(values.max()))
+    return breaks
 
 
 def draw(
@@ -130,40 +148,50 @@ def draw(
     if output is None:
         output = f"{column}.png"
 
+    # 设置中文字体 - 按优先级从实际已安装字体中选择
+    font_candidates = ["SimHei", "Microsoft YaHei", "WenQuanYi Zen Hei", "Noto Sans CJK SC",
+                       "Source Han Sans SC", "Arial Unicode MS", "DejaVu Sans"]
+    installed = {f.name for f in font_manager.fontManager.ttflist}
+    selected_font = next((f for f in font_candidates if f in installed), None)
+    if selected_font and selected_font != "DejaVu Sans":
+        plt.rcParams["font.sans-serif"] = [selected_font] + [
+            f for f in font_candidates if f != selected_font
+        ]
+    else:
+        print("⚠ 警告: 未找到中文字体，地图标签可能显示为方块。", file=sys.stderr)
+        print("  请安装中文字体，例如: sudo apt install fonts-wqy-zenhei", file=sys.stderr)
+        plt.rcParams["font.sans-serif"] = font_candidates
+    plt.rcParams["axes.unicode_minus"] = False
+
     # 加载地理数据
     if geojson:
         with open(geojson, "r", encoding="utf-8") as f:
             data = json.load(f)
     else:
-        response = requests.get(url)
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
         data = response.json()
-
-    # 设置中文字体 - 按优先级尝试多种字体
-    font_candidates = ["SimHei", "Microsoft YaHei", "WenQuanYi Zen Hei", "Noto Sans CJK SC",
-                       "Source Han Sans SC", "Arial Unicode MS", "DejaVu Sans"]
-    available_fonts = plt.rcParams["font.sans-serif"]
-    selected_font = None
-    for font in font_candidates:
-        if font in available_fonts:
-            selected_font = font
-            break
-    if selected_font:
-        plt.rcParams["font.sans-serif"] = [selected_font] + [f for f in font_candidates if f != selected_font]
-    else:
-        # 如果找不到中文字体，使用默认字体并显示警告
-        print("⚠ 警告: 未找到中文字体，地图标签可能显示为方块。")
-        print("  建议安装中文字体: sudo apt install fonts-wqy-zenhei 或 fonts-noto-cjk")
-        plt.rcParams["font.sans-serif"] = font_candidates
-    plt.rcParams["axes.unicode_minus"] = False
 
     # 创建 GeoDataFrame
     gdf = gpd.GeoDataFrame.from_features(data, crs="EPSG:4326")
 
     # 加载数据
     dataframe = load_data(file)
+    if "name" not in dataframe.columns:
+        raise ValueError(f"数据文件 {file} 缺少 'name' 列（地区名称）")
+    if column not in dataframe.columns:
+        raise ValueError(
+            f"数据文件 {file} 中不存在列 '{column}'，可用列: {list(dataframe.columns)}"
+        )
 
     # 合并数据
     gdf_merged = gdf.merge(dataframe, how="left", left_on="name", right_on="name")
+
+    # 记录未匹配到数据的地区，便于排查名称不一致问题
+    unmatched = gdf_merged[gdf_merged[column].isna()]["name"].tolist()
+    if unmatched and len(unmatched) < len(gdf_merged):
+        print(f"⚠ 以下地区未匹配到数据（将留空）: {', '.join(map(str, unmatched))}",
+              file=sys.stderr)
 
     # 排序
     gdf_sorted = gdf_merged.sort_values(by=column, ascending=False)
@@ -171,39 +199,58 @@ def draw(
     # 生成阈值
     if thresholds is None:
         thresholds = auto_thresholds(gdf_sorted[column], bins=bins, method=method)
+    else:
+        thresholds = sorted(float(t) for t in thresholds)
+        if len(thresholds) < 2:
+            raise ValueError("thresholds 至少需要 2 个值")
 
     # 生成颜色
     if colors is None:
-        if color_scheme in PRESET_COLORS:
-            colors = PRESET_COLORS[color_scheme][:len(thresholds) - 1]
-        else:
-            raise ValueError(f"不支持的配色方案: {color_scheme}，可选: {list(PRESET_COLORS.keys())}")
+        if color_scheme not in PRESET_COLORS:
+            raise ValueError(
+                f"不支持的配色方案: {color_scheme}，可选: {list(PRESET_COLORS.keys())}"
+            )
+        colors = PRESET_COLORS[color_scheme]
 
-    # 确保颜色数量匹配
-    if len(colors) < len(thresholds) - 1:
-        colors = colors * ((len(thresholds) - 1) // len(colors) + 1)
-    colors = colors[:len(thresholds) - 1]
+    # 颜色数量需与分级数一致：不足时循环复用，多余时截断
+    n_classes = len(thresholds) - 1
+    colors = list(colors)
+    if len(colors) < n_classes:
+        colors = [colors[i % len(colors)] for i in range(n_classes)]
+    colors = colors[:n_classes]
+
+    # 图例标签数量校验
+    if labels is not None:
+        if len(labels) != n_classes:
+            raise ValueError(
+                f"labels 数量({len(labels)}) 与分级数({n_classes})不一致"
+            )
 
     # 创建颜色映射
     cmap = ListedColormap(colors)
 
-    # 分级
-    gdf_sorted["class"] = pd.cut(gdf_sorted[column], bins=thresholds, labels=range(len(colors)))
+    # 分级（include_lowest 确保最小值也归入第一级）
+    gdf_sorted["class"] = pd.cut(
+        gdf_sorted[column], bins=thresholds, labels=range(n_classes), include_lowest=True
+    )
 
     # 创建图形
     fig, ax = plt.subplots(1, 1, figsize=figsize)
 
     # 生成图例
     legend_handles = []
-    for t in range(len(thresholds) - 1):
+    for t in range(n_classes):
         if labels is None:
             label = f"{thresholds[t]:.0f} - {thresholds[t+1]:.0f}"
         else:
             label = labels[t]
         legend_handles.append(mpatches.Patch(color=colors[t], label=label))
 
-    # 绘制地图
-    gdf_sorted.plot(ax=ax, column="class", cmap=cmap, legend=False, categorical=True)
+    # 绘制地图（缺失值的地区不填色，仅描边）
+    gdf_sorted.plot(
+        ax=ax, column="class", cmap=cmap, legend=False,
+        categorical=True, missing_kwds={"color": "lightgrey", "edgecolor": "white"},
+    )
 
     # 高亮显示
     if highlight:
@@ -212,18 +259,20 @@ def draw(
             highlight_gdf.plot(ax=ax, edgecolor="red", facecolor="none", linewidth=2)
 
     # 添加图例
-    ax.legend(handles=legend_handles, bbox_to_anchor=(1, 1), loc="upper left", title=title, fontsize=10)
+    ax.legend(handles=legend_handles, bbox_to_anchor=(1, 1), loc="upper left",
+              title=title, fontsize=10)
 
     # 关闭坐标轴
     ax.axis("off")
 
-    # 添加地区名称标签
+    # 添加地区名称标签（用 representative_point 避免部分区域质心落在多边形外）
     if show_labels:
-        for idx, row in gdf_sorted.iterrows():
+        for _, row in gdf_sorted.iterrows():
+            point = row.geometry.representative_point()
             ax.text(
                 s=row["name"],
-                x=row.geometry.centroid.x,
-                y=row.geometry.centroid.y,
+                x=point.x,
+                y=point.y,
                 horizontalalignment="center",
                 fontsize="small",
                 color="black",
@@ -231,14 +280,16 @@ def draw(
             )
 
     # 调整布局
-    fig.subplots_adjust(left=0, bottom=0, right=1, top=1)
     plt.tight_layout()
 
-    # 保存和显示
-    plt.savefig(output, bbox_inches="tight", pad_inches=0, dpi=dpi)
-    plt.show()
+    # 保存和显示（无显示环境时跳过 show，避免阻塞）
+    plt.savefig(output, bbox_inches="tight", pad_inches=0.1, dpi=dpi)
+    if matplotlib.get_backend().lower() not in ("agg", "pdf", "svg", "ps"):
+        plt.show()
+    plt.close(fig)
 
     print(f"✓ 地图已保存到: {output}")
+    return output
 
 
 def main():

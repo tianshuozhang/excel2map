@@ -1,9 +1,9 @@
 <div align="center">
 
-# ”9ü0„1‚5 map_create
+# ðŸ—ºï¸ map_create
 
 **Choropleth map generator from GeoJSON + Excel/CSV data**  
-**»ùÓÚ GeoJSON Óë Excel/CSV Êý¾ÝµÄ·Ö¼¶ÉèÉ«µØÍ¼»æÖÆ¹¤¾ß**
+**åŸºäºŽ GeoJSON ä¸Ž Excel/CSV æ•°æ®çš„åˆ†çº§è®¾è‰²åœ°å›¾ç»˜åˆ¶å·¥å…·**
 
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![GeoPandas](https://img.shields.io/badge/GeoPandas-0.14+-139C5A?style=flat-square)
@@ -13,320 +13,293 @@
 
 ---
 
-## ”9Þ8 Overview ¡¤ ¼ò½é
+## ðŸ“– Overview Â· ç®€ä»‹
 
-**English** ¡ª A powerful tool for drawing custom choropleth maps. Select a region on [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector), pass its GeoJSON API URL or local file, and visualize your data with automatic or custom classification, multiple color schemes, and CLI support.
+**English** â€” A powerful tool for drawing custom choropleth maps. Select a region on [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector), pass its GeoJSON API URL or a local file, and visualize your data with automatic or custom classification, multiple color schemes, and CLI support.
 
-**ÖÐÎÄ** ¡ª ¹¦ÄÜÇ¿´óµÄ·Ö¼¶ÉèÉ«µØÍ¼»æÖÆ¹¤¾ß¡£ÔÚ [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector) Ñ¡ÔñµØÍ¼ÇøÓò£¬´«Èë GeoJSON API URL »ò±¾µØÎÄ¼þ£¬Ö§³Ö×Ô¶¯/×Ô¶¨Òå·Ö¼¶¡¢¶àÖÖÅäÉ«·½°¸¡¢CLI ÃüÁîÐÐ²Ù×÷¡£
+**ä¸­æ–‡** â€” åŠŸèƒ½å¼ºå¤§çš„åˆ†çº§è®¾è‰²åœ°å›¾ç»˜åˆ¶å·¥å…·ã€‚åœ¨ [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector) é€‰æ‹©åœ°å›¾åŒºåŸŸï¼Œä¼ å…¥ GeoJSON API URL æˆ–æœ¬åœ°æ–‡ä»¶ï¼Œæ”¯æŒè‡ªåŠ¨/è‡ªå®šä¹‰åˆ†çº§ã€å¤šç§é…è‰²æ–¹æ¡ˆã€CLI å‘½ä»¤è¡Œæ“ä½œã€‚
 
-## 7¿8 Features ¡¤ ¹¦ÄÜÌØÐÔ
+## âœ¨ Features Â· åŠŸèƒ½ç‰¹æ€§
 
-- ”9À6 **¶àÖÖÄÚÖÃÅäÉ«·½°¸** - greens, blues, reds, grays, warm, cool, viridis
-- ”9Ý6 **ÖÇÄÜ×Ô¶¯·Ö¼¶** - Ö§³Ö·ÖÎ»Êý(quantile)¡¢µÈ¾à(equal)¡¢×ÔÈ»¶ÏÁÑ(natural)
-- ”9Ü1 **CLI ÃüÁîÐÐÖ§³Ö** - ÎÞÐè±àÐ´´úÂë£¬Ö±½ÓÃüÁîÐÐÉú³ÉµØÍ¼
-- ”9Ü7 **¶à¸ñÊ½Êý¾ÝÖ§³Ö** - Excel (.xlsx), CSV, JSON
-- ”9ü0„1‚5 **Áé»îµÄµØÀíÊý¾ÝÔ´** - Ö§³ÖÔÚÏß API URL ºÍ±¾µØ GeoJSON ÎÄ¼þ
-- ”9Á3 **ÇøÓò¸ßÁÁ** - Í»³öÏÔÊ¾ÌØ¶¨Ê¡·Ý/³ÇÊÐ
-- ”9È5„1‚5 **×Ô¶¨Òå±êÇ©** - ×Ô¶¨ÒåÍ¼Àý±êÇ©ºÍãÐÖµ
-- ”9Þ2 **¿Éµ÷²ÎÊý** - Í¼ÐÎ³ß´ç¡¢·Ö±æÂÊ¡¢×ÖÌåµÈ
+- ðŸŽ¨ **å¤šç§å†…ç½®é…è‰²æ–¹æ¡ˆ** â€” greens, blues, reds, grays, warm, cool, viridis
+- ðŸ“Š **æ™ºèƒ½è‡ªåŠ¨åˆ†çº§** â€” åˆ†ä½æ•°(quantile)ã€ç­‰è·(equal)ã€è‡ªç„¶æ–­è£‚(natural)
+- ðŸ’» **CLI å‘½ä»¤è¡Œæ”¯æŒ** â€” æ— éœ€ç¼–å†™ä»£ç ï¼Œç›´æŽ¥å‘½ä»¤è¡Œç”Ÿæˆåœ°å›¾
+- ðŸ“ **å¤šæ ¼å¼æ•°æ®æ”¯æŒ** â€” Excel (.xlsx)ã€CSVã€JSON
+- ðŸ—ºï¸ **çµæ´»çš„åœ°ç†æ•°æ®æº** â€” åœ¨çº¿ API URL æˆ–æœ¬åœ° GeoJSON æ–‡ä»¶
+- ðŸŽ¯ **åŒºåŸŸé«˜äº®** â€” çªå‡ºæ˜¾ç¤ºç‰¹å®šçœä»½/åŸŽå¸‚
+- ðŸ·ï¸ **è‡ªå®šä¹‰æ ‡ç­¾** â€” è‡ªå®šä¹‰å›¾ä¾‹æ ‡ç­¾ä¸Žåˆ†çº§é˜ˆå€¼
+- ðŸ“ **å¯è°ƒæ¸²æŸ“å‚æ•°** â€” å›¾å½¢å°ºå¯¸ã€åˆ†è¾¨çŽ‡ç­‰
 
-## •0‹4 Quick Start ¡¤ ¿ìËÙ¿ªÊ¼
+## ðŸš€ Quick Start Â· å¿«é€Ÿå¼€å§‹
 
-### Installation ¡¤ °²×°
+### Installation Â· å®‰è£…
 
 ```bash
-# ¿ËÂ¡²Ö¿â
+# å…‹éš†ä»“åº“
 git clone <repository-url>
 cd map_create
 
-# °²×°ÒÀÀµ
+# å®‰è£…ä¾èµ–
 pip install -r requirements.txt
 
-# »òÊ¹ÓÃÐéÄâ»·¾³£¨ÍÆ¼ö£©
+# æˆ–ä½¿ç”¨è™šæ‹ŸçŽ¯å¢ƒï¼ˆæŽ¨èï¼‰
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
+source venv/bin/activate  # Linux / macOS
 venv\Scripts\activate     # Windows
 pip install -r requirements.txt
 ```
 
-### Basic Usage ¡¤ »ù´¡ÓÃ·¨
+### Basic Usage Â· åŸºç¡€ç”¨æ³•
 
 ```python
 from utils import draw
 
-# Ê¹ÓÃÄ¬ÈÏÅäÖÃ»æÖÆµØÍ¼
 draw(
-    column="Ì¼²¹³¥×Ê½ð Mi£¨ÍòÔª£©",
+    column="ç¢³è¡¥å¿èµ„é‡‘ Miï¼ˆä¸‡å…ƒï¼‰",
     colors=[(238/255, 245/255, 175/255, 1), (232/255, 165/255, 209/255, 1)],
     thresholds=[-100000, 0, 250000],
-    labels=["Ö§¸¶Çø", "»ñ²¹Çø"],
-    title="Ì¼²¹³¥·Ö²¼",
+    labels=["æ”¯ä»˜åŒº", "èŽ·è¡¥åŒº"],
+    title="ç¢³è¡¥å¿åˆ†å¸ƒ",
 )
 ```
 
-## ”9ß2 Usage Guide ¡¤ Ê¹ÓÃÖ¸ÄÏ
+## ðŸ“š Usage Guide Â· ä½¿ç”¨æŒ‡å—
 
-### 1. Python API µ÷ÓÃ
+### 1. Python API
 
-#### »ù´¡Ê¾Àý
+#### åŸºç¡€ç¤ºä¾‹
 
 ```python
 from utils import draw
 
-# Ê¾Àý 1: Ê¹ÓÃÄ¬ÈÏÅäÖÃ£¨ÂÌÉ«ÅäÉ«£¬4¼¶·ÖÎ»Êý·Ö¼¶£©
-draw(column="Ì¼´¢Á¿£¨Íòt)")
+# ä½¿ç”¨é»˜è®¤é…ç½®ï¼ˆç»¿è‰²é…è‰²ï¼Œ4 çº§åˆ†ä½æ•°åˆ†çº§ï¼‰
+draw(column="ç¢³å‚¨é‡ï¼ˆä¸‡t)")
 
-# Ê¾Àý 2: Ê¹ÓÃÄÚÖÃÅäÉ«·½°¸
-draw(column="Ì¼´¢Á¿£¨Íòt)", color_scheme="blues", bins=5)
+# æŒ‡å®šå†…ç½®é…è‰²ä¸Žåˆ†çº§æ•°é‡
+draw(column="ç¢³å‚¨é‡ï¼ˆä¸‡t)", color_scheme="blues", bins=5)
 
-# Ê¾Àý 3: Ê¹ÓÃµÈ¾à·Ö¼¶·½·¨
-draw(column="Ì¼´¢Á¿£¨Íòt)", method="equal", bins=6, color_scheme="reds")
+# ä½¿ç”¨ç­‰è·åˆ†çº§
+draw(column="ç¢³å‚¨é‡ï¼ˆä¸‡t)", method="equal", bins=6, color_scheme="reds")
 ```
 
-#### ¸ß¼¶Ê¾Àý
+#### è¿›é˜¶ç¤ºä¾‹
 
 ```python
-# ×Ô¶¨ÒåãÐÖµºÍ±êÇ©
+# è‡ªå®šä¹‰é˜ˆå€¼ä¸Žå›¾ä¾‹æ ‡ç­¾
 draw(
-    column="Ì¼²¹³¥×Ê½ð Mi£¨ÍòÔª£©",
+    column="ç¢³è¡¥å¿èµ„é‡‘ Miï¼ˆä¸‡å…ƒï¼‰",
     thresholds=[-100000, -50000, 0, 50000, 250000],
-    labels=["ÖØ¶ÈÖ§¸¶", "Çá¶ÈÖ§¸¶", "Çá¶È»ñ²¹", "ÖØ¶È»ñ²¹"],
-    title="Ì¼²¹³¥×Ê½ð·Ö²¼",
+    labels=["é‡åº¦æ”¯ä»˜", "è½»åº¦æ”¯ä»˜", "è½»åº¦èŽ·è¡¥", "é‡åº¦èŽ·è¡¥"],
+    title="ç¢³è¡¥å¿èµ„é‡‘åˆ†å¸ƒ",
     color_scheme="warm",
 )
 
-# ¸ßÁÁÌØ¶¨µØÇø
+# é«˜äº®ç‰¹å®šåœ°åŒº
 draw(
-    column="Ì¼´¢Á¿£¨Íòt)",
-    highlight=["Î÷°²ÊÐ", "ÑÓ°²ÊÐ", "ÓÜÁÖÊÐ"],
+    column="ç¢³å‚¨é‡ï¼ˆä¸‡t)",
+    highlight=["è¥¿å®‰å¸‚", "å»¶å®‰å¸‚", "æ¦†æž—å¸‚"],
     color_scheme="viridis",
     bins=5,
 )
 
-# Ê¹ÓÃ±¾µØ GeoJSON ÎÄ¼þ
+# ä½¿ç”¨æœ¬åœ° GeoJSON æ–‡ä»¶
 draw(
-    column="Ì¼´¢Á¿£¨Íòt)",
+    column="ç¢³å‚¨é‡ï¼ˆä¸‡t)",
     geojson="shaanxi.json",
     output="shaanxi_carbon.png",
     color_scheme="greens",
 )
 
-# Òþ²ØµØÇøÃû³Æ±êÇ©
+# éšè—åœ°åŒºåç§°ã€è°ƒæ•´å°ºå¯¸ä¸Žåˆ†è¾¨çŽ‡
 draw(
-    column="Ì¼´¢Á¿£¨Íòt)",
+    column="ç¢³å‚¨é‡ï¼ˆä¸‡t)",
     show_labels=False,
-    color_scheme="cool",
-)
-
-# µ÷ÕûÍ¼ÐÎ³ß´çºÍ·Ö±æÂÊ
-draw(
-    column="Ì¼´¢Á¿£¨Íòt)",
     figsize=(12, 12),
     dpi=300,
     output="high_res_map.png",
 )
 ```
 
-### 2. CLI ÃüÁîÐÐ
+### 2. CLI å‘½ä»¤è¡Œ
 
 ```bash
-# ²é¿´°ïÖú
+# æŸ¥çœ‹å¸®åŠ©
 python utils.py --help
 
-# »ù´¡ÓÃ·¨
-python utils.py --column "Ì¼´¢Á¿£¨Íòt)" --file data.xlsx
+# åŸºç¡€ç”¨æ³•
+python utils.py --column "ç¢³å‚¨é‡ï¼ˆä¸‡t)" --file data.xlsx
 
-# Ö¸¶¨ÅäÉ«ºÍ·Ö¼¶ÊýÁ¿
-python utils.py --column "Ì¼´¢Á¿£¨Íòt)" --color blues --bins 5
+# æŒ‡å®šé…è‰²ä¸Žåˆ†çº§æ•°é‡
+python utils.py --column "ç¢³å‚¨é‡ï¼ˆä¸‡t)" --color blues --bins 5
 
-# Ê¹ÓÃµÈ¾à·Ö¼¶
-python utils.py --column "Ì¼´¢Á¿£¨Íòt)" --method equal --bins 6
+# ç­‰è·åˆ†çº§
+python utils.py --column "ç¢³å‚¨é‡ï¼ˆä¸‡t)" --method equal --bins 6
 
-# ×Ô¶¨ÒåãÐÖµºÍ±êÇ©
-python utils.py --column "Ì¼²¹³¥×Ê½ð Mi£¨ÍòÔª£©" \
+# è‡ªå®šä¹‰é˜ˆå€¼ä¸Žæ ‡ç­¾
+python utils.py --column "ç¢³è¡¥å¿èµ„é‡‘ Miï¼ˆä¸‡å…ƒï¼‰" \
     --thresholds -100000 0 250000 \
-    --labels "Ö§¸¶Çø" "»ñ²¹Çø" \
-    --title "Ì¼²¹³¥·Ö²¼"
+    --labels "æ”¯ä»˜åŒº" "èŽ·è¡¥åŒº" \
+    --title "ç¢³è¡¥å¿åˆ†å¸ƒ"
 
-# Ê¹ÓÃ±¾µØ GeoJSON
+# ä½¿ç”¨æœ¬åœ° GeoJSON
 python utils.py --column "GDP" --file gdp.csv \
     --geojson shaanxi.json --output gdp_map.png
 
-# ¸ßÁÁÏÔÊ¾ÌØ¶¨µØÇø
-python utils.py --column "Ì¼´¢Á¿£¨Íòt)" \
-    --highlight "Î÷°²ÊÐ" "ÑÓ°²ÊÐ" "ÓÜÁÖÊÐ"
+# é«˜äº®åœ°åŒº
+python utils.py --column "ç¢³å‚¨é‡ï¼ˆä¸‡t)" --highlight "è¥¿å®‰å¸‚" "å»¶å®‰å¸‚" "æ¦†æž—å¸‚"
 
-# Òþ²ØµØÇøÃû³Æ
-python utils.py --column "Ì¼´¢Á¿£¨Íòt)" --no-labels
+# éšè—åœ°åŒºåç§°
+python utils.py --column "ç¢³å‚¨é‡ï¼ˆä¸‡t)" --no-labels
 
-# µ÷ÕûÍ¼ÐÎ³ß´çºÍ·Ö±æÂÊ
-python utils.py --column "Ì¼´¢Á¿£¨Íòt)" \
-    --figsize 12 12 --dpi 300 --output high_res.png
+# è°ƒæ•´å°ºå¯¸ä¸Žåˆ†è¾¨çŽ‡
+python utils.py --column "ç¢³å‚¨é‡ï¼ˆä¸‡t)" --figsize 12 12 --dpi 300 --output high_res.png
 ```
 
-## ”9Þ8 Parameter Reference ¡¤ ²ÎÊýËµÃ÷
+## ðŸ“– Parameter Reference Â· å‚æ•°è¯´æ˜Ž
 
-### Python API ²ÎÊý
+### Python API å‚æ•°
 
-| ²ÎÊý | ÀàÐÍ | Ä¬ÈÏÖµ | ËµÃ÷ |
+| å‚æ•° | ç±»åž‹ | é»˜è®¤å€¼ | è¯´æ˜Ž |
 |------|------|--------|------|
-| `column` | str | **±ØÌî** | Excel/CSV/JSON ÖÐÒªÕ¹Ê¾µÄÁÐÃû |
-| `file` | str | `"1.xlsx"` | Êý¾ÝÎÄ¼þÂ·¾¶£¬Ö§³Ö xlsx/csv/json |
-| `url` | str | DataV API | GeoJSON API URL£¨Ä¬ÈÏÉÂÎ÷Ê¡£© |
-| `geojson` | str | `None` | ±¾µØ GeoJSON ÎÄ¼þÂ·¾¶£¨Óë url ¶þÑ¡Ò»£© |
-| `output` | str | `None` | Êä³öÍ¼Æ¬Â·¾¶£¨Ä¬ÈÏÊ¹ÓÃ column ×÷ÎªÎÄ¼þÃû£© |
-| `title` | str | `None` | µØÍ¼±êÌâ£¨Ä¬ÈÏÊ¹ÓÃ column£© |
-| `color_scheme` | str | `"greens"` | ÄÚÖÃÅäÉ«·½°¸Ãû³Æ |
-| `colors` | list | `None` | ×Ô¶¨ÒåÑÕÉ«ÁÐ±í [(r,g,b,a), ...] |
-| `bins` | int | `4` | ×Ô¶¯·Ö¼¶µÄÊýÁ¿ |
-| `method` | str | `"quantile"` | ×Ô¶¯·Ö¼¶·½·¨£ºquantile/equal/natural |
-| `thresholds` | list | `None` | ×Ô¶¨Òå·Ö¼¶ãÐÖµÁÐ±í |
-| `labels` | list | `None` | ×Ô¶¨ÒåÍ¼Àý±êÇ©ÁÐ±í |
-| `show_labels` | bool | `True` | ÊÇ·ñÔÚµØÍ¼ÉÏÏÔÊ¾µØÇøÃû³Æ |
-| `highlight` | list | `None` | ÐèÒª¸ßÁÁÏÔÊ¾µÄµØÇøÃû³ÆÁÐ±í |
-| `figsize` | tuple | `(10, 10)` | Í¼ÐÎ³ß´ç (¿í, ¸ß) |
-| `dpi` | int | `150` | Êä³öÍ¼Æ¬·Ö±æÂÊ |
+| `column` | str | **å¿…å¡«** | è¦å±•ç¤ºçš„æ•°æ®åˆ—å |
+| `file` | str | `"1.xlsx"` | æ•°æ®æ–‡ä»¶è·¯å¾„ï¼ˆxlsx/csv/jsonï¼‰ |
+| `url` | str | DataV API | GeoJSON API URLï¼ˆé»˜è®¤é™•è¥¿çœï¼‰ |
+| `geojson` | str | `None` | æœ¬åœ° GeoJSON æ–‡ä»¶è·¯å¾„ï¼ˆä¸Ž url äºŒé€‰ä¸€ï¼‰ |
+| `output` | str | `None` | è¾“å‡ºå›¾ç‰‡è·¯å¾„ï¼ˆé»˜è®¤ç”¨ column å‘½åï¼‰ |
+| `title` | str | `None` | åœ°å›¾æ ‡é¢˜ï¼ˆé»˜è®¤ä½¿ç”¨ columnï¼‰ |
+| `color_scheme` | str | `"greens"` | å†…ç½®é…è‰²æ–¹æ¡ˆåç§° |
+| `colors` | list | `None` | è‡ªå®šä¹‰é¢œè‰²åˆ—è¡¨ `[(r,g,b,a), ...]` |
+| `bins` | int | `4` | è‡ªåŠ¨åˆ†çº§æ•°é‡ |
+| `method` | str | `"quantile"` | è‡ªåŠ¨åˆ†çº§æ–¹æ³•ï¼šquantile / equal / natural |
+| `thresholds` | list | `None` | è‡ªå®šä¹‰åˆ†çº§é˜ˆå€¼åˆ—è¡¨ |
+| `labels` | list | `None` | è‡ªå®šä¹‰å›¾ä¾‹æ ‡ç­¾åˆ—è¡¨ |
+| `show_labels` | bool | `True` | æ˜¯å¦åœ¨åœ°å›¾ä¸Šæ˜¾ç¤ºåœ°åŒºåç§° |
+| `highlight` | list | `None` | éœ€è¦é«˜äº®æ˜¾ç¤ºçš„åœ°åŒºåç§°åˆ—è¡¨ |
+| `figsize` | tuple | `(10, 10)` | å›¾å½¢å°ºå¯¸ï¼ˆå®½, é«˜ï¼‰ |
+| `dpi` | int | `150` | è¾“å‡ºå›¾ç‰‡åˆ†è¾¨çŽ‡ |
 
-### CLI ²ÎÊý
+### CLI å‚æ•°
 
-| ²ÎÊý | ¶Ì¸ñÊ½ | ËµÃ÷ |
+| å‚æ•° | çŸ­æ ¼å¼ | è¯´æ˜Ž |
 |------|--------|------|
-| `--column` | `-c` | Êý¾ÝÁÐÃû£¨±ØÌî£© |
-| `--file` | `-f` | Êý¾ÝÎÄ¼þÂ·¾¶ |
+| `--column` | `-c` | æ•°æ®åˆ—åï¼ˆå¿…å¡«ï¼‰ |
+| `--file` | `-f` | æ•°æ®æ–‡ä»¶è·¯å¾„ |
 | `--url` | | GeoJSON API URL |
-| `--geojson` | | ±¾µØ GeoJSON ÎÄ¼þÂ·¾¶ |
-| `--output` | `-o` | Êä³öÍ¼Æ¬Â·¾¶ |
-| `--title` | | µØÍ¼±êÌâ |
-| `--color` | | ÅäÉ«·½°¸ |
-| `--bins` | | ·Ö¼¶ÊýÁ¿ |
-| `--method` | | ·Ö¼¶·½·¨ (quantile/equal/natural) |
-| `--thresholds` | | ×Ô¶¨ÒåãÐÖµ£¨¿Õ¸ñ·Ö¸ô£© |
-| `--labels` | | ×Ô¶¨ÒåÍ¼Àý±êÇ©£¨¿Õ¸ñ·Ö¸ô£© |
-| `--no-labels` | | ²»ÏÔÊ¾µØÇøÃû³Æ |
-| `--highlight` | | ¸ßÁÁÏÔÊ¾µÄµØÇøÃû³Æ£¨¿Õ¸ñ·Ö¸ô£© |
-| `--figsize` | | Í¼ÐÎ³ß´ç£¨¿í ¸ß£¬¿Õ¸ñ·Ö¸ô£© |
-| `--dpi` | | Êä³ö·Ö±æÂÊ |
+| `--geojson` | | æœ¬åœ° GeoJSON æ–‡ä»¶è·¯å¾„ |
+| `--output` | `-o` | è¾“å‡ºå›¾ç‰‡è·¯å¾„ |
+| `--title` | | åœ°å›¾æ ‡é¢˜ |
+| `--color` | | é…è‰²æ–¹æ¡ˆ |
+| `--bins` | | åˆ†çº§æ•°é‡ |
+| `--method` | | åˆ†çº§æ–¹æ³•ï¼ˆquantile/equal/naturalï¼‰ |
+| `--thresholds` | | è‡ªå®šä¹‰é˜ˆå€¼ï¼ˆç©ºæ ¼åˆ†éš”ï¼‰ |
+| `--labels` | | è‡ªå®šä¹‰å›¾ä¾‹æ ‡ç­¾ï¼ˆç©ºæ ¼åˆ†éš”ï¼‰ |
+| `--no-labels` | | ä¸æ˜¾ç¤ºåœ°åŒºåç§° |
+| `--highlight` | | é«˜äº®åœ°åŒºåç§°ï¼ˆç©ºæ ¼åˆ†éš”ï¼‰ |
+| `--figsize` | | å›¾å½¢å°ºå¯¸ï¼ˆå®½ é«˜ï¼Œç©ºæ ¼åˆ†éš”ï¼‰ |
+| `--dpi` | | è¾“å‡ºåˆ†è¾¨çŽ‡ |
 
-## ”9À6 Color Schemes ¡¤ ÅäÉ«·½°¸
+## ðŸŽ¨ Color Schemes Â· é…è‰²æ–¹æ¡ˆ
 
-| ·½°¸ | ÃèÊö | Ô¤ÀÀ |
+| æ–¹æ¡ˆ | æè¿° | é¢„è§ˆ |
 |------|------|------|
-| `greens` | ÂÌÉ«½¥±ä | •0®8•0®8•0®8•0®8 |
-| `blues` | À¶É«½¥±ä | ”9è3”9è3”9è3”9è3 |
-| `reds` | ºìÉ«½¥±ä | ”9è2”9è2”9è2”9è2 |
-| `grays` | »ÒÉ«½¥±ä | 7³37³37³37³3 |
-| `warm` | Å¯É«µ÷£¨»Æ¡ú³È¡úºì£© | •0®7•0®6”9è2 |
-| `cool` | ÀäÉ«µ÷£¨Ç³À¶¡úÉîÀ¶£© | ”9è3”9è3”9è3 |
-| `viridis` | Viridis ÅäÉ«£¨×Ï¡úÀ¶¡úÂÌ¡ú»Æ£© | •0®9”9è3•0®8•0®7 |
+| `greens` | ç»¿è‰²æ¸å˜ | ðŸŸ¢ðŸŸ¢ðŸŸ¢ðŸŸ¢ |
+| `blues` | è“è‰²æ¸å˜ | ðŸ”µðŸ”µðŸ”µðŸ”µ |
+| `reds` | çº¢è‰²æ¸å˜ | ðŸ”´ðŸ”´ðŸ”´ðŸ”´ |
+| `grays` | ç°è‰²æ¸å˜ | âš«âš«âš«âš« |
+| `warm` | æš–è‰²è°ƒï¼ˆé»„â†’æ©™â†’çº¢ï¼‰ | ðŸŸ¡ðŸŸ ðŸ”´ |
+| `cool` | å†·è‰²è°ƒï¼ˆæµ…è“â†’æ·±è“ï¼‰ | ðŸ”µðŸ”µðŸ”µ |
+| `viridis` | Viridisï¼ˆç´«â†’è“â†’ç»¿â†’é»„ï¼‰ | ðŸŸ£ðŸ”µðŸŸ¢ðŸŸ¡ |
 
-## ”9Ý6 Classification Methods ¡¤ ·Ö¼¶·½·¨
+## ðŸ“Š Classification Methods Â· åˆ†çº§æ–¹æ³•
 
-| ·½·¨ | ËµÃ÷ | ÊÊÓÃ³¡¾° |
+| æ–¹æ³• | è¯´æ˜Ž | é€‚ç”¨åœºæ™¯ |
 |------|------|----------|
-| `quantile` | ·ÖÎ»Êý·Ö¼¶£¨Ä¬ÈÏ£© | Êý¾Ý·Ö²¼²»¾ùÔÈ£¬Ï£ÍûÃ¿¼¶ÊýÁ¿Ïà½ü |
-| `equal` | µÈ¾à·Ö¼¶ | Êý¾Ý·Ö²¼¾ùÔÈ£¬Ï£ÍûãÐÖµ¼ä¸ôÏàµÈ |
-| `natural` | ×ÔÈ»¶ÏÁÑ£¨»ùÓÚºËÃÜ¶È¹À¼Æ£© | Êý¾ÝÓÐÃ÷ÏÔ¾ÛÀàÌØÕ÷ |
+| `quantile` | åˆ†ä½æ•°åˆ†çº§ï¼ˆé»˜è®¤ï¼‰ | æ•°æ®åˆ†å¸ƒä¸å‡ï¼Œå¸Œæœ›å„çº§æ•°é‡ç›¸è¿‘ |
+| `equal` | ç­‰è·åˆ†çº§ | æ•°æ®åˆ†å¸ƒå‡åŒ€ï¼Œå¸Œæœ›é˜ˆå€¼é—´éš”ç›¸ç­‰ |
+| `natural` | è‡ªç„¶æ–­è£‚ï¼ˆæ ¸å¯†åº¦ä¼°è®¡ï¼‰ | æ•°æ®å­˜åœ¨æ˜Žæ˜¾èšç±» |
 
-## ”9ü0„1‚5 Getting GeoJSON Data ¡¤ »ñÈ¡µØÀíÊý¾Ý
+## ðŸ—ºï¸ Getting GeoJSON Data Â· èŽ·å–åœ°ç†æ•°æ®
 
-### ·½·¨ 1: Ê¹ÓÃ DataV.GeoAtlas£¨ÍÆ¼ö£©
+### æ–¹æ³• 1ï¼šDataV.GeoAtlasï¼ˆæŽ¨èï¼‰
 
-1. ·ÃÎÊ [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector)
-2. ÔÚËÑË÷¿òÖÐÑ¡ÔñÇøÓò£¨Èç"ÉÂÎ÷Ê¡"£©
-3. ¹´Ñ¡"°üº¬×ÓÇøÓò"
-4. ¸´ÖÆ GeoJSON API µØÖ·
-5. ½« URL ´«Èë `url` ²ÎÊý
+1. è®¿é—® [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector)
+2. æœç´¢å¹¶é€‰æ‹©åŒºåŸŸï¼ˆå¦‚â€œé™•è¥¿çœâ€ï¼‰
+3. å‹¾é€‰â€œåŒ…å«å­åŒºåŸŸâ€
+4. å¤åˆ¶ GeoJSON API åœ°å€
+5. ä½œä¸º `url` å‚æ•°ä¼ å…¥
 
-**Ê¾Àý URL:**
-```
+**ç¤ºä¾‹ URLï¼š**
+
+```text
 https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=610000_full
 ```
 
-### ·½·¨ 2: Ê¹ÓÃ±¾µØ GeoJSON ÎÄ¼þ
+### æ–¹æ³• 2ï¼šæœ¬åœ° GeoJSON æ–‡ä»¶
 
-1. ´Ó DataV »ò GitHub ÏÂÔØ GeoJSON ÎÄ¼þ
-2. ½«ÎÄ¼þÂ·¾¶´«Èë `geojson` ²ÎÊý
+ä»Ž DataV æˆ– GitHub ä¸‹è½½ GeoJSON åŽï¼ŒæŠŠæ–‡ä»¶è·¯å¾„ä¼ ç»™ `geojson` å‚æ•°ï¼š
 
-**Ê¾Àý:**
 ```python
 draw(column="GDP", geojson="shaanxi.json", file="gdp.csv")
 ```
 
-### ³£ÓÃÇøÓò´úÂë
+### å¸¸ç”¨åŒºåŸŸä»£ç 
 
-| ÇøÓò | ´úÂë |
+| åŒºåŸŸ | ä»£ç  |
 |------|------|
-| È«¹ú | `100000_full` |
-| ÉÂÎ÷Ê¡ | `610000_full` |
-| ¹ã¶«Ê¡ | `440000_full` |
-| Õã½­Ê¡ | `330000_full` |
-| ½­ËÕÊ¡ | `320000_full` |
+| å…¨å›½ | `100000_full` |
+| é™•è¥¿çœ | `610000_full` |
+| å¹¿ä¸œçœ | `440000_full` |
+| æµ™æ±Ÿçœ | `330000_full` |
+| æ±Ÿè‹çœ | `320000_full` |
 
-## ”9ß5 Data Format ¡¤ Êý¾Ý¸ñÊ½
+## ðŸ“ Data Format Â· æ•°æ®æ ¼å¼
 
-### Excel/CSV ¸ñÊ½ÒªÇó
+æ•°æ®æ–‡ä»¶å¿…é¡»åŒ…å« `name` åˆ—ï¼ˆåœ°åŒºåç§°ï¼‰ä¸Žè‡³å°‘ä¸€ä¸ªæ•°å€¼åˆ—ã€‚
 
-Êý¾ÝÎÄ¼þ±ØÐë°üº¬ `name` ÁÐ£¨µØÇøÃû³Æ£©ºÍÒªÕ¹Ê¾µÄÊýÖµÁÐ¡£
-
-**Ê¾Àý:**
-
-| name | Ì¼´¢Á¿£¨Íòt) | Ì¼²¹³¥×Ê½ð Mi£¨ÍòÔª£© |
+| name | ç¢³å‚¨é‡ï¼ˆä¸‡t) | ç¢³è¡¥å¿èµ„é‡‘ Miï¼ˆä¸‡å…ƒï¼‰ |
 |------|-------------|---------------------|
-| Î÷°²ÊÐ | 150.5 | 50000 |
-| Í­´¨ÊÐ | 80.2 | -30000 |
-| ±¦¼¦ÊÐ | 120.8 | 20000 |
-| ... | ... | ... |
+| è¥¿å®‰å¸‚ | 150.5 | 50000 |
+| é“œå·å¸‚ | 80.2 | -30000 |
+| å®é¸¡å¸‚ | 120.8 | 20000 |
 
-### ×¢ÒâÊÂÏî
+æ³¨æ„äº‹é¡¹ï¼š
 
-- `name` ÁÐ±ØÐëÓë GeoJSON ÖÐµÄµØÇøÃû³ÆÍêÈ«Æ¥Åä
-- ÊýÖµÁÐ²»ÄÜ°üº¬¿ÕÖµ£¨NaN£©£¬·ñÔò»á±»×Ô¶¯¹ýÂË
-- Ö§³ÖÖÐÎÄÁÐÃû
+- `name` åˆ—å¿…é¡»ä¸Ž GeoJSON ä¸­çš„åœ°åŒºåç§°å®Œå…¨ä¸€è‡´
+- æ•°å€¼åˆ—ä¸­çš„ç©ºå€¼ï¼ˆNaNï¼‰ä¼šè¢«è‡ªåŠ¨è¿‡æ»¤
+- æ”¯æŒä¸­æ–‡åˆ—å
 
-## ”9æ9 Troubleshooting ¡¤ ³£¼ûÎÊÌâ
+## ðŸ”§ Troubleshooting Â· å¸¸è§é—®é¢˜
 
-### ÎÊÌâ 1: ÖÐÎÄÏÔÊ¾Îª·½¿é
+### ä¸­æ–‡æ˜¾ç¤ºä¸ºæ–¹å—
 
-**Ô­Òò:** ÏµÍ³È±ÉÙÖÐÎÄ×ÖÌå
-
-**½â¾ö·½°¸:**
+ç³»ç»Ÿç¼ºå°‘ä¸­æ–‡å­—ä½“ï¼Œå®‰è£…åŽå³å¯æ­£å¸¸æ¸²æŸ“ï¼š
 
 ```bash
-# Ubuntu/Debian
+# Ubuntu / Debian
 sudo apt install fonts-wqy-zenhei
 
-# CentOS/RHEL
+# CentOS / RHEL
 sudo yum install wqy-zenhei-fonts
 
 # macOS
 brew install --cask font-wenquanyi-zen-hei
 ```
 
-### ÎÊÌâ 2: µØÍ¼¿Õ°×»òÑÕÉ«Òì³£
+### åœ°å›¾ç©ºç™½æˆ–é¢œè‰²å¼‚å¸¸
 
-**Ô­Òò:** Êý¾ÝÓë GeoJSON ²»Æ¥Åä
+- æ£€æŸ¥ `name` åˆ—ä¸Ž GeoJSON åœ°åŒºåç§°æ˜¯å¦ä¸€è‡´
+- æ£€æŸ¥æ•°æ®æ˜¯å¦è½åœ¨é˜ˆå€¼èŒƒå›´å†…
+- å¯æ”¹ç”¨ `method="quantile"` è‡ªåŠ¨åˆ†çº§
 
-**½â¾ö·½°¸:**
-- ¼ì²é `name` ÁÐÊÇ·ñÓë GeoJSON ÖÐµÄÃû³ÆÒ»ÖÂ
-- ¼ì²éÊý¾Ý·¶Î§ÊÇ·ñÔÚãÐÖµ·¶Î§ÄÚ
-- ³¢ÊÔÊ¹ÓÃ `method="quantile"` ×Ô¶¯·Ö¼¶
+### æ— æ³•è®¿é—® DataV API
 
-### ÎÊÌâ 3: ÎÞ·¨·ÃÎÊ DataV API
+- ä¸‹è½½ GeoJSON åˆ°æœ¬åœ°ï¼Œæ”¹ç”¨ `geojson` å‚æ•°
+- æ£€æŸ¥ç½‘ç»œè¿žæŽ¥ä¸Žä»£ç†è®¾ç½®
 
-**Ô­Òò:** ÍøÂçÏÞÖÆ»ò API ±ä¸ü
-
-**½â¾ö·½°¸:**
-- ÏÂÔØ GeoJSON ÎÄ¼þµ½±¾µØ£¬Ê¹ÓÃ `geojson` ²ÎÊý
-- ¼ì²éÍøÂçÁ¬½ÓºÍ´úÀíÉèÖÃ
-
-## ”9Ý0 License ¡¤ Ðí¿ÉÖ¤
+## ðŸ“„ License Â· è®¸å¯è¯
 
 MIT License
 
-## •0Î3 Contributing ¡¤ ¹±Ï×
+## ðŸ¤ Contributing Â· è´¡çŒ®
 
-»¶Ó­Ìá½» Issue ºÍ Pull Request£¡
-
-## ”9à5 Contact ¡¤ ÁªÏµ·½Ê½
-
-ÈçÓÐÎÊÌâ»ò½¨Òé£¬ÇëÌá½» Issue¡£
+æ¬¢è¿Žæäº¤ Issue å’Œ Pull Requestã€‚
