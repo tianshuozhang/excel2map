@@ -19,6 +19,19 @@
 
 **中文** — 功能强大的分级设色地图绘制工具。在 [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector) 选择地图区域，传入 GeoJSON API URL 或本地文件，支持自动/自定义分级、多种配色方案、CLI 命令行操作。
 
+## 🖼️ Gallery · 效果展示
+
+下图由本工具的 `draw()` 直接生成（陕西省 10 个地级市真实边界，数据取自 `1.xlsx`），一次展示四种典型用法：
+
+![功能示例](docs/gallery.png)
+
+| 面板 | 展示的功能 | 对应参数 |
+|------|-----------|---------|
+| ① | 分位数分级 + 绿色系 | `thresholds=[0,100,150,220,400]`, `color_scheme="greens"` |
+| ② | 等距分级 + 蓝色系 | `thresholds=[0,100,200,300,400]`, `color_scheme="blues"` |
+| ③ | 自定义阈值与图例标签 | `thresholds=[-100000,0,250000]`, `labels=["支付区","获补区"]`, `color_scheme="warm"` |
+| ④ | 区域高亮 + viridis | `highlight=["西安市","延安市","榆林市"]`, `color_scheme="viridis"` |
+
 ## ✨ Features · 功能特性
 
 - 🎨 **多种内置配色方案** — greens, blues, reds, grays, warm, cool, viridis

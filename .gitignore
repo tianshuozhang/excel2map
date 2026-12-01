@@ -1,6 +1,7 @@
 .conda/
 *.xlsx
 *.png
+!docs/*.png
 __pycache__/
 .cac/
 .codegraph/
