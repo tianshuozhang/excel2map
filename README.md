@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🗺️ map_create
+# 🗺️ excel2map
 
 **Choropleth map generator from GeoJSON + Excel/CSV data**  
 **基于 GeoJSON 与 Excel/CSV 数据的分级设色地图绘制工具**
@@ -37,7 +37,7 @@
 ```bash
 # 克隆仓库
 git clone <repository-url>
-cd map_create
+cd excel2map
 
 # 安装依赖
 pip install -r requirements.txt
